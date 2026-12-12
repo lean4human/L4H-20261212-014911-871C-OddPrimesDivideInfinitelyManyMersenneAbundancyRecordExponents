@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014911-871C-OddPrimesDivideInfinitelyManyMersenneAbundancyRecordExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, let $\\sigma(m)$ be the sum of the positive divisors of $m$, and let $h(m)=\\sigma(m)/m$. For each positive integer $j$, set $J(j)=h(2^j-1)$. Call $j$ a record exponent if $J(i)<J(j)$ for every positive integer $i<j$. Write $t_1<t_2<\\cdots$ for the increasing sequence of all record exponents.\n\nFor every odd prime $p$ and every positive integer $N$, is there an $n>N$ such that $p\\mid t_n$?",
+          "title": "Odd prime divisors of Mersenne abundancy record exponents",
+          "value": "The question links the growth of the maximum abundancy of Mersenne numbers to divisibility of the exponents where that maximum increases."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，记 $\\sigma(m)$ 为 $m$ 的正因子之和，并设 $h(m)=\\sigma(m)/m$。对每个正整数 $j$，令 $J(j)=h(2^j-1)$。若对每个小于 $j$ 的正整数 $i$ 都有 $J(i)<J(j)$，就称 $j$ 为纪录指数。将所有纪录指数按递增顺序记为 $t_1<t_2<\\cdots$。\n\n对每个奇素数 $p$ 和每个正整数 $N$，是否存在 $n>N$ 使得 $p\\mid t_n$？",
+          "title": "梅森数丰度纪录指数的奇素因子",
+          "value": "这个问题把梅森数丰度最大值的增长规律与刷新最大值的指数具有哪些素因子联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Three, second paragraph on page eighteen. The first paragraph specifies odd primes, and the record definition is on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the question and noted the unboundedness of the Mersenne abundancy sequence. The prime product bound quoted in Lemma Four is credited to J. Rosser and L. Schoenfeld.",
+        "revision": "5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
+        "sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1"
+      },
+      "state": "preparing",
+      "target_digest": "85de9da87c98393bab461a52750bb1feb62905864e8cb03db4d432566824fe06"
+    }
+  }
 }
