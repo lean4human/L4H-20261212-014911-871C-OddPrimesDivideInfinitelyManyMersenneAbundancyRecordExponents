@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$, let $\\sigma(m)$ be the sum of the positive divisors of $m$, and let $h(m)=\\sigma(m)/m$.",
+      "id": "abundancy",
+      "lean_fragment": "let abundancy : ℕ → ℚ := fun m =>\n    (m.divisors.sum (fun d => (d : ℚ))) / (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $j$, set $J(j)=h(2^j-1)$.",
+      "id": "mersenne-sequence",
+      "lean_fragment": "let j : ℕ → ℚ := fun e => abundancy (2 ^ e - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $j$ a record exponent if $J(i)<J(j)$ for every positive integer $i<j$.",
+      "id": "strict-record",
+      "lean_fragment": "let isRecord : ℕ → Prop := fun e =>\n    0 < e ∧ ∀ i : ℕ, 0 < i → i < e → j i < j e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $t_1<t_2<\\cdots$ for the increasing sequence of all record exponents.",
+      "id": "record-enumeration",
+      "lean_fragment": "∀ N : ℕ, ∃ e : ℕ, N < e ∧ isRecord e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd prime $p$ and every positive integer $N$, is there an $n>N$ such that $p\\mid t_n$?",
+      "id": "odd-prime-divisibility",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → Odd p →\n    ∀ N : ℕ, ∃ e : ℕ, N < e ∧ isRecord e ∧ p ∣ e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses exact rational abundancy and expresses repeated divisibility by each odd prime through an unbounded set of strict record exponents.",
+      "credit": "Joshua Zelinsky posed the question and observed the unboundedness of the Mersenne abundancy sequence. His fourth lemma credits J. Rosser and L. Schoenfeld for the prime product estimate.",
+      "motivation": "The abundancy of Mersenne numbers reaches new maxima at an infinite sequence of exponents. Zelinsky asks whether every fixed odd prime divides infinitely many of those exponents.",
+      "statement": "For every positive integer $m$, let $\\sigma(m)$ be the sum of the positive divisors of $m$, and let $h(m)=\\sigma(m)/m$. For each positive integer $j$, set $J(j)=h(2^j-1)$. Call $j$ a record exponent if $J(i)<J(j)$ for every positive integer $i<j$. Write $t_1<t_2<\\cdots$ for the increasing sequence of all record exponents.\n\nFor every odd prime $p$ and every positive integer $N$, is there an $n>N$ such that $p\\mid t_n$?",
+      "title": "Odd prime divisors of Mersenne abundancy record exponents"
+    },
+    "zh": {
+      "contribution": "形式化使用有理数精确计算丰度，以满足整除条件的严格纪录指数构成无界集合来表达每个奇素数的反复出现。",
+      "credit": "约书亚·泽林斯基提出此问，并指出梅森数的丰度无上界。论文引理四将所引的素数连积估计归功于罗瑟与舍恩费尔德。",
+      "motivation": "梅森数的丰度在无穷多个指数处刷新纪录。泽林斯基问，每个固定的奇素数是否都整除其中无穷多个指数。",
+      "statement": "对每个正整数 $m$，记 $\\sigma(m)$ 为 $m$ 的正因子之和，并设 $h(m)=\\sigma(m)/m$。对每个正整数 $j$，令 $J(j)=h(2^j-1)$。若对每个小于 $j$ 的正整数 $i$ 都有 $J(i)<J(j)$，就称 $j$ 为纪录指数。将所有纪录指数按递增顺序记为 $t_1<t_2<\\cdots$。\n\n对每个奇素数 $p$ 和每个正整数 $N$，是否存在 $n>N$ 使得 $p\\mid t_n$？",
+      "title": "梅森数丰度纪录指数的奇素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014911-871C-OddPrimesDivideInfinitelyManyMersenneAbundancyRecordExponents",
+  "review_scope": {
+    "boundary_cases": "The first positive exponent is one and satisfies the record test vacuously. The comparison is strict at later exponents. The natural threshold zero follows from the positive threshold one, and the odd-prime range excludes two.",
+    "correspondence": {
+      "conclusion": "For each odd prime and each bound there is a strict record whose rank exceeds the bound and whose exponent is divisible by that prime.",
+      "correspondence": "At a positive rank the record exponent is at least the rank. Conversely, for a given positive rank choose the exponent bound to be the record at that rank. A witness beyond it has larger rank and preserves the divisibility condition.",
+      "definitions": "The positive divisor sum and its ratio to the number are on pages one and two. The minus-one sequence and the strict comparison with all earlier exponents are on page seventeen, and its increasing enumeration is identified on page eighteen.",
+      "hypotheses": "The exponents, ranks and manuscript bounds are positive integers. The prime is odd, and each comparison uses an earlier positive exponent strictly below the candidate.",
+      "reviewer": "site-review-7odTNg4UyhezN45Rp5n96CP0oPmQjy-ZMBC2UT67DPg",
+      "scope": "The frozen proposition takes the affirmative direction of the independent minus-one divisibility question. The plus-one questions and the observed evenness of the later minus-one records have their own scope.",
+      "source_statement": "Section Three, page eighteen, paragraph two asks whether each odd prime divides the exponent at arbitrarily large ranks in the minus-one abundancy records. The odd-prime range comes from paragraph one."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural divisors, finite sums, primes, oddness, divisibility and rational arithmetic. The source uses unboundedness to justify enumeration. Lemma Four is context for a possible argument, with credit to its cited authors.",
+    "domains": "The exponent, bound and prime are natural numbers. The record predicate guards positive exponents, the paper indexes the ordered records by positive integers, and the exact abundancy takes rational values.",
+    "nonvacuity": "The article establishes unboundedness of the minus-one abundancy sequence on page seventeen using Fermat’s little theorem and divergence of prime reciprocals. Each prefix has a maximum, whose earliest occurrence is a strict record. Thus the increasing record sequence is infinite.",
+    "preparer": "site-publication-5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
+    "reviewer": "site-review-7odTNg4UyhezN45Rp5n96CP0oPmQjy-ZMBC2UT67DPg",
+    "source_sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1",
+    "target_digest": "85de9da87c98393bab461a52750bb1feb62905864e8cb03db4d432566824fe06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, second paragraph on page eighteen. The first paragraph specifies odd primes, and the record definition is on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the question and noted the unboundedness of the Mersenne abundancy sequence. The prime product bound quoted in Lemma Four is credited to J. Rosser and L. Schoenfeld.",
+    "revision": "5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
+    "sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1"
+  },
+  "source_digest": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1",
+  "sources": {
+    "README.md": {
+      "sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let abundancy : ℕ → ℚ := fun m =>\n    (m.divisors.sum (fun d => (d : ℚ))) / (m : ℚ)\n  let j : ℕ → ℚ := fun e => abundancy (2 ^ e - 1)\n  let isRecord : ℕ → Prop := fun e =>\n    0 < e ∧ ∀ i : ℕ, 0 < i → i < e → j i < j e\n  ∀ p : ℕ, Nat.Prime p → Odd p →\n    ∀ N : ℕ, ∃ e : ℕ, N < e ∧ isRecord e ∧ p ∣ e\n",
+    "state": "preparing",
+    "target_digest": "85de9da87c98393bab461a52750bb1feb62905864e8cb03db4d432566824fe06"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题把梅森数丰度最大值的增长规律与刷新最大值的指数具有哪些素因子联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first positive exponent is one and satisfies the record test vacuously. The comparison is strict at later exponents. The natural threshold zero follows from the positive threshold one, and the odd-prime range excludes two.",
+        "correspondence": {
+          "conclusion": "For each odd prime and each bound there is a strict record whose rank exceeds the bound and whose exponent is divisible by that prime.",
+          "correspondence": "At a positive rank the record exponent is at least the rank. Conversely, for a given positive rank choose the exponent bound to be the record at that rank. A witness beyond it has larger rank and preserves the divisibility condition.",
+          "definitions": "The positive divisor sum and its ratio to the number are on pages one and two. The minus-one sequence and the strict comparison with all earlier exponents are on page seventeen, and its increasing enumeration is identified on page eighteen.",
+          "hypotheses": "The exponents, ranks and manuscript bounds are positive integers. The prime is odd, and each comparison uses an earlier positive exponent strictly below the candidate.",
+          "reviewer": "site-review-7odTNg4UyhezN45Rp5n96CP0oPmQjy-ZMBC2UT67DPg",
+          "scope": "The frozen proposition takes the affirmative direction of the independent minus-one divisibility question. The plus-one questions and the observed evenness of the later minus-one records have their own scope.",
+          "source_statement": "Section Three, page eighteen, paragraph two asks whether each odd prime divides the exponent at arbitrarily large ranks in the minus-one abundancy records. The odd-prime range comes from paragraph one."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural divisors, finite sums, primes, oddness, divisibility and rational arithmetic. The source uses unboundedness to justify enumeration. Lemma Four is context for a possible argument, with credit to its cited authors.",
+        "domains": "The exponent, bound and prime are natural numbers. The record predicate guards positive exponents, the paper indexes the ordered records by positive integers, and the exact abundancy takes rational values.",
+        "evidence": {
+          "audit_sha256": "36c306a4638134daa456dc5867fd9d004689faa75b55a013ff7b47c67b999002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b7c12be0ebdf26196320e528a9162b69be4f238f47a2d4b3f5a0ae3280fcfae"
+        },
+        "nonvacuity": "The article establishes unboundedness of the minus-one abundancy sequence on page seventeen using Fermat’s little theorem and divergence of prime reciprocals. Each prefix has a maximum, whose earliest occurrence is a strict record. Thus the increasing record sequence is infinite.",
+        "preparer": "site-publication-5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
+        "reviewer": "site-review-7odTNg4UyhezN45Rp5n96CP0oPmQjy-ZMBC2UT67DPg",
+        "source_sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1",
+        "target_digest": "85de9da87c98393bab461a52750bb1feb62905864e8cb03db4d432566824fe06"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "5e88d2361e9fa2720baadc5a06ee63e406fd43a0",
         "sha256": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85de9da87c98393bab461a52750bb1feb62905864e8cb03db4d432566824fe06"
     }
   }
