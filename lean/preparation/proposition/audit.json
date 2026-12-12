@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest input is one, whose sole positive divisor is one. Every relevant denominator is therefore positive.",
+      "clause": "abundancy",
+      "conclusion": "This definition supplies the exact ratio whose values are compared when record exponents are tested.",
+      "definitions": "The finite divisor sum casts each positive divisor to the rationals and divides by the rational cast of the original integer.",
+      "dependencies": "Mathlib supplies natural divisors, finite sums and rational operations. The manuscript supplies the correspondence to abundancy.",
+      "hypotheses": "The positivity condition is supplied by each positive exponent, since a power of two at that exponent exceeds one.",
+      "nonvacuity": "At exponent one the argument of abundancy is one and its value is defined, so the comparisons use a genuine numerical sequence.",
+      "quantifiers": "The manuscript defines abundancy for every positive integer. The natural argument in Lean is positive at every relevant call.",
+      "scope_and_credit": "Zelinsky defines the positive divisor sum on page one and the abundancy ratio on page two of the cited article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the Mersenne number is one. At every larger positive exponent natural subtraction agrees with integer subtraction.",
+      "clause": "mersenne-sequence",
+      "conclusion": "The sequence assigns to each positive exponent the exact rational abundancy of the corresponding Mersenne number.",
+      "definitions": "The base is two, the natural exponent is the sequence argument, and the subtraction of one occurs inside the abundancy input.",
+      "dependencies": "The sequence uses natural exponentiation and the rational abundancy defined above. The paper gives the same composition on page seventeen.",
+      "hypotheses": "Both the candidate record exponent and any exponent compared with it are required to be positive in the record predicate.",
+      "nonvacuity": "The sequence has a value at every positive index. Page seventeen gives its unboundedness, so strict records continue indefinitely.",
+      "quantifiers": "Every positive exponent in the manuscript is represented by the natural argument of the Lean sequence under a positivity guard.",
+      "scope_and_credit": "Zelinsky introduces the minus-one abundancy sequence on page seventeen, alongside the separate plus-one sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is a record because it has no earlier positive exponent. A later value tied with an earlier one fails the strict test.",
+      "clause": "strict-record",
+      "conclusion": "A candidate attains a new record exactly when its abundancy strictly exceeds every earlier positive value.",
+      "definitions": "A record compares the earlier rational abundancy on the left and the candidate rational abundancy on the right.",
+      "dependencies": "The predicate uses the sequence defined in this target. Strict comparisons of the exact rational values retain the paper’s order.",
+      "hypotheses": "The candidate exponent and each earlier exponent are positive, and the earlier exponent is strictly smaller.",
+      "nonvacuity": "The first record gives a concrete member of the set being enumerated. Unbounded abundancy yields further records.",
+      "quantifiers": "For every earlier positive natural exponent the Lean predicate requires a strict comparison with the candidate exponent.",
+      "scope_and_credit": "The comparison is Zelinsky’s record definition on page seventeen, specialized to the minus-one sequence used on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The increasing enumeration starts at one. The additional zero threshold in Lean follows by using the positive threshold one.",
+      "clause": "record-enumeration",
+      "conclusion": "A rank above a bound gives an exponent above that bound. In the other direction an exponent above the record at a given rank has larger rank.",
+      "definitions": "The Lean witness is a positive record exponent above a supplied bound. The manuscript uses the rank of that exponent in the enumeration.",
+      "dependencies": "This equivalence uses only the strict ordering and exhaustiveness of the enumeration of positive records, together with the cited unboundedness.",
+      "hypotheses": "Unboundedness of the abundancy sequence on page seventeen ensures infinitely many records and permits the one-based enumeration.",
+      "nonvacuity": "A bounded record set would bound every value by the largest abundancy attained at its finitely many records, against the source observation.",
+      "quantifiers": "An increasing enumeration of positive record exponents assigns each positive rank exactly one exponent, and every record has a rank.",
+      "scope_and_credit": "The paper introduces the rank notation on page eighteen and lists the first records. The frozen Lean uses the corresponding exponents directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range starts at the odd prime three. The first record exponent is one and cannot satisfy divisibility by an odd prime.",
+      "clause": "odd-prime-divisibility",
+      "conclusion": "The positive proposition asserts that the strict record exponents divisible by each fixed odd prime form an unbounded set.",
+      "definitions": "Natural divisibility relates the fixed prime to the record exponent itself. The index in the manuscript selects that exponent.",
+      "dependencies": "The target states the divisibility claim using the three local definitions and Mathlib’s natural primality, oddness and divisibility predicates.",
+      "hypotheses": "The quantifier hypotheses require primality and oddness. Neither an assumption about all later record exponents nor a uniform witness is used.",
+      "nonvacuity": "For example three satisfies the prime hypotheses. The definition of record and the paper’s unboundedness establish a supply of record candidates.",
+      "quantifiers": "For every odd prime and every bound, the statement asks for a witness whose rank exceeds that bound. The witness may depend on both inputs.",
+      "scope_and_credit": "Zelinsky asks this independent question on page eighteen, paragraph two, carrying over the odd-prime quantifier in paragraph one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b7c12be0ebdf26196320e528a9162b69be4f238f47a2d4b3f5a0ae3280fcfae",
+  "repository": "lean4human/L4H-20261212-014911-871C-OddPrimesDivideInfinitelyManyMersenneAbundancyRecordExponents",
+  "reviewer_operation": "site-review-7odTNg4UyhezN45Rp5n96CP0oPmQjy-ZMBC2UT67DPg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the positive divisor sum, the ratio defining abundancy, the minus-one input sequence, every strict comparison with an earlier positive exponent, the increasing record enumeration and the odd-prime divisibility assertion at arbitrarily large ranks. The natural threshold zero follows from the positive threshold one. Comparing a rank bound with the exponent at that rank gives the equivalence with the frozen witnesses. The page seventeen unboundedness observation explains the enumeration and adds no hypothesis to the frozen proposition. The source author is Joshua Zelinsky.",
+  "source_digest": "11d1cc74b06844df70a4adba01aef3591cc192915a38d6af3c7fe3500c3060e1",
+  "target_id": "proposition"
+}
